@@ -49,7 +49,7 @@ public class PlayerLocomotion : MonoBehaviour
             controller.Move(moveDir * targetSpeed * Time.deltaTime);
         }
 
-        // Salto solo permitido en suelo
+        // Hace que solo pueda saltar si esta tocandoi el suelo
         if (Input.GetKeyDown(KeyCode.Space) && isGrounded)
         {
             velocity.y = jumpForce;
