@@ -1621,8 +1621,8 @@ Transform:
   m_GameObject: {fileID: 888344315}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.9714174, y: 10, z: 11.500002}
-  m_LocalScale: {x: 4.0000997, y: 0.99995124, z: 3.9998999}
+  m_LocalPosition: {x: -1.0795, y: 9.8, z: 11.500002}
+  m_LocalScale: {x: 4.216505, y: 0.99995124, z: 3.9998999}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1698753572}
@@ -2126,7 +2126,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: f506a4418aea4444cb3f59b0d28103c9, type: 3}
       propertyPath: m_Name
-      value: Nightshade J Friedrich
+      value: Player
       objectReference: {fileID: 0}
     - target: {fileID: 3330706348705658691, guid: f506a4418aea4444cb3f59b0d28103c9, type: 3}
       propertyPath: m_LocalPosition.y
@@ -2136,6 +2136,10 @@ PrefabInstance:
       propertyPath: m_Controller
       value: 
       objectReference: {fileID: 9100000, guid: ac82a3b59f9769441ae9192516e151e5, type: 2}
+    - target: {fileID: 5866666021909216657, guid: f506a4418aea4444cb3f59b0d28103c9, type: 3}
+      propertyPath: m_ApplyRootMotion
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2143,6 +2147,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f506a4418aea4444cb3f59b0d28103c9, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1087044201}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f506a4418aea4444cb3f59b0d28103c9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1087044202}
   m_SourcePrefab: {fileID: 100100000, guid: f506a4418aea4444cb3f59b0d28103c9, type: 3}
 --- !u!1 &1087044200 stripped
 GameObject:
@@ -2174,6 +2181,31 @@ CharacterController:
   m_SkinWidth: 0.08
   m_MinMoveDistance: 0.001
   m_Center: {x: 0, y: 1.1, z: 0}
+--- !u!114 &1087044202
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1087044200}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8df8b514bce96d24aa237213560e5994, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerLocomotion
+  velocidadAndar: 3.5
+  velocidadCorrer: 7
+  velocidadGiro: 12
+  fuerzaSalto: 8
+  tiempoMaxSalto: 0.25
+  impulsoExtraSalto: 10
+  gravedad: -20
+  multiplicadorCaida: 1.6
+--- !u!4 &1087044204 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: f506a4418aea4444cb3f59b0d28103c9, type: 3}
+  m_PrefabInstance: {fileID: 1087044199}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1226881294
 GameObject:
   m_ObjectHideFlags: 0
@@ -2280,8 +2312,8 @@ Transform:
   m_GameObject: {fileID: 1226881294}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 6.0285826, y: 8, z: 11.500002}
-  m_LocalScale: {x: 4.0000997, y: 0.99995124, z: 3.9998999}
+  m_LocalPosition: {x: 5.7879, y: 7.59, z: 11.500002}
+  m_LocalScale: {x: 4.4817114, y: 0.99995124, z: 3.9998999}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1698753572}
@@ -2728,8 +2760,8 @@ Transform:
   m_GameObject: {fileID: 1297190803}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 15.028583, y: 3, z: 11.500002}
-  m_LocalScale: {x: 3.9998999, y: 7, z: 3.9998999}
+  m_LocalPosition: {x: 14.7747, y: 3, z: 11.500002}
+  m_LocalScale: {x: 4.507487, y: 7, z: 3.9998999}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1698753572}
@@ -2858,6 +2890,7 @@ GameObject:
   - component: {fileID: 1532462456}
   - component: {fileID: 1532462455}
   - component: {fileID: 1532462458}
+  - component: {fileID: 1532462459}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -2983,6 +3016,24 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
+--- !u!114 &1532462459
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1532462454}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7833d07ea7baadc4cad15f4b083e3872, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CameraFollow
+  objetivo: {fileID: 1087044204}
+  offset: {x: 0, y: 2.2, z: -4.5}
+  suavizadoPosicion: 10
+  sensibilidadRaton: 3
+  pitchMin: -20
+  pitchMax: 60
 --- !u!1 &1547478762
 GameObject:
   m_ObjectHideFlags: 0
