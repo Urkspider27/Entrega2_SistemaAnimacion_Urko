@@ -574,6 +574,7 @@ GameObject:
   - component: {fileID: 360429932}
   - component: {fileID: 360429931}
   - component: {fileID: 360429930}
+  - component: {fileID: 360429934}
   m_Layer: 0
   m_Name: Cornisa
   m_TagString: Untagged
@@ -674,6 +675,27 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &360429934
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 360429929}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 0.09492016, z: 1.553406}
+  m_Center: {x: 0, y: 0.45254037, z: 0.27670532}
 --- !u!1 &414363748
 GameObject:
   m_ObjectHideFlags: 0
@@ -2140,6 +2162,10 @@ PrefabInstance:
       propertyPath: m_ApplyRootMotion
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6420742162798960526, guid: f506a4418aea4444cb3f59b0d28103c9, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 91ab2a7811dc50244af965e29e2a28a6, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2150,6 +2176,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f506a4418aea4444cb3f59b0d28103c9, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1087044202}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f506a4418aea4444cb3f59b0d28103c9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1087044205}
   m_SourcePrefab: {fileID: 100100000, guid: f506a4418aea4444cb3f59b0d28103c9, type: 3}
 --- !u!1 &1087044200 stripped
 GameObject:
@@ -2206,6 +2235,27 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: f506a4418aea4444cb3f59b0d28103c9, type: 3}
   m_PrefabInstance: {fileID: 1087044199}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1087044205
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1087044200}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7de9a7781200a3d4fb8e74c11ace02bc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LedgeClimbAndShimmy
+  velShimmy: 2.2
+  invertirShimmy: 1
+  distanciaBorde: -0.35
+  ajusteAltura: 2.5
+  margenBordeX: 0.35
+  mascaraObstaculos:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  teclaSoltar: 32
 --- !u!1 &1226881294
 GameObject:
   m_ObjectHideFlags: 0
