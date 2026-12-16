@@ -9,7 +9,6 @@ public class LedgeClimbAndShimmy : MonoBehaviour
     [SerializeField] private float ajusteAltura = 2.5f;
     [SerializeField] private float margenBordeX = 0.35f;
     [SerializeField] private float tiempoSubida = 1.13f;
-    [SerializeField] private KeyCode teclaSoltar = KeyCode.Space;
 
     private CharacterController controller;
     private Animator animator;
@@ -46,7 +45,7 @@ public class LedgeClimbAndShimmy : MonoBehaviour
             return;
         }
 
-        if (Input.GetKeyDown(teclaSoltar))
+        if (Input.GetKeyDown(KeyCode.Space))
         {
             Soltar();
             return;

@@ -3,17 +3,18 @@ using UnityEngine;
 
 public class TabletInteraction : MonoBehaviour
 {
-    [SerializeField] private KeyCode tecla = KeyCode.E;
     [SerializeField] private Transform manoPoint;
     [SerializeField] private Transform puntoMesa;
     [SerializeField] private Transform puntoSilla;
-    [SerializeField] private Vector3 escalaEnMano = new Vector3(0.6f, 0.15f, 0.45f);
+    [SerializeField] private Vector3 escalaEnMano = new Vector3(0.25f, 0.05f, 0.18f);
     [SerializeField] private float distanciaRecoger = 2.2f;
     [SerializeField] private float tiempoAnim = 1.0f;
+    [SerializeField] private float duracionTexting = 23.0f;
 
     private Animator animator;
     private Transform tablet;
     private Vector3 escalaOriginal;
+    private Coroutine rutinaUso;
     private bool cercaTablet;
     private bool cercaMesa;
     private bool cercaSilla;
@@ -27,7 +28,19 @@ public class TabletInteraction : MonoBehaviour
 
     void Update()
     {
-        if (ocupada || !Input.GetKeyDown(tecla)) return;
+        if (!Input.GetKeyDown(KeyCode.E)) return;
+
+        if (tieneTablet && tablet != null && (cercaMesa || cercaSilla))
+        {
+            Transform destino = cercaMesa ? puntoMesa : puntoSilla;
+            if (destino != null)
+            {
+                StartCoroutine(Dejar(destino));
+            }
+            return;
+        }
+
+        if (ocupada) return;
 
         bool puedeCoger = tablet != null && (cercaTablet || Vector3.Distance(transform.position, tablet.position) <= distanciaRecoger);
 
@@ -37,18 +50,8 @@ public class TabletInteraction : MonoBehaviour
         }
         else if (tieneTablet && tablet != null)
         {
-            if (cercaMesa && puntoMesa != null)
-            {
-                Dejar(puntoMesa);
-            }
-            else if (cercaSilla && puntoSilla != null)
-            {
-                Dejar(puntoSilla);
-            }
-            else
-            {
-                StartCoroutine(UsarEnMano());
-            }
+            if (rutinaUso != null) StopCoroutine(rutinaUso);
+            rutinaUso = StartCoroutine(UsarEnMano());
         }
     }
 
@@ -58,7 +61,7 @@ public class TabletInteraction : MonoBehaviour
         escalaOriginal = tablet.localScale;
         animator.SetBool("CogerTablet", true);
 
-        yield return new WaitForSeconds(tiempoAnim * 0.4f);
+        yield return new WaitForSeconds(tiempoAnim * 0.6f);
 
         if (manoPoint != null)
         {
@@ -69,20 +72,36 @@ public class TabletInteraction : MonoBehaviour
             tieneTablet = true;
         }
 
-        yield return new WaitForSeconds(tiempoAnim * 0.6f);
+        yield return new WaitForSeconds(tiempoAnim * 0.4f);
 
         animator.SetBool("CogerTablet", false);
         ocupada = false;
     }
 
-    private void Dejar(Transform destino)
+    private IEnumerator Dejar(Transform destino)
     {
+        if (rutinaUso != null)
+        {
+            StopCoroutine(rutinaUso);
+            rutinaUso = null;
+        }
+
+        ocupada = true;
+        animator.SetBool("UsarTablet", false);
+        animator.SetBool("CogerTablet", true);
+
+        yield return new WaitForSeconds(tiempoAnim * 0.8f);
+
         tablet.SetParent(null);
         tablet.localScale = escalaOriginal;
         tablet.position = destino.position;
         tablet.rotation = destino.rotation;
         tieneTablet = false;
-        animator.SetBool("UsarTablet", false);
+
+        yield return new WaitForSeconds(tiempoAnim * 0.2f);
+
+        animator.SetBool("CogerTablet", false);
+        ocupada = false;
     }
 
     private IEnumerator UsarEnMano()
@@ -90,9 +109,10 @@ public class TabletInteraction : MonoBehaviour
         ocupada = true;
         animator.SetBool("UsarTablet", true);
 
-        yield return new WaitForSeconds(tiempoAnim);
+        yield return new WaitForSeconds(duracionTexting);
 
         animator.SetBool("UsarTablet", false);
+        rutinaUso = null;
         ocupada = false;
     }
 

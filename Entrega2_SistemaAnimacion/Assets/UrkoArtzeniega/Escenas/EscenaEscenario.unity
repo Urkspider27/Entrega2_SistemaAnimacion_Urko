@@ -2331,7 +2331,9 @@ MonoBehaviour:
   puntoMesa: {fileID: 1641502298}
   puntoSilla: {fileID: 1775165247}
   escalaEnMano: {x: 0.25, y: 0.05, z: 0.18}
+  distanciaRecoger: 2.2
   tiempoAnim: 1
+  duracionTexting: 23
 --- !u!4 &1191844422 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1852576806548013000, guid: f506a4418aea4444cb3f59b0d28103c9, type: 3}
