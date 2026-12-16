@@ -2276,7 +2276,6 @@ MonoBehaviour:
   ajusteAltura: 2.5
   margenBordeX: 0.35
   tiempoSubida: 1.1
-  avanceArribaZ: 1
   teclaSoltar: 32
 --- !u!1 &1226881294
 GameObject:

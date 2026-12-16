@@ -8,8 +8,7 @@ public class LedgeClimbAndShimmy : MonoBehaviour
     [SerializeField] private float distanciaBorde = -0.35f;
     [SerializeField] private float ajusteAltura = 2.5f;
     [SerializeField] private float margenBordeX = 0.35f;
-    [SerializeField] private float tiempoSubida = 1.1f;
-    [SerializeField] private float avanceArribaZ = 1.0f;
+    [SerializeField] private float tiempoSubida = 1.13f;
     [SerializeField] private KeyCode teclaSoltar = KeyCode.Space;
 
     private CharacterController controller;
@@ -106,24 +105,39 @@ public class LedgeClimbAndShimmy : MonoBehaviour
         subiendo = true;
         colgado = false;
 
+        controller.enabled = false;
+        animator.applyRootMotion = true;
+
         animator.SetFloat("DireccionShimmy", 0f);
         animator.SetBool("EscalarCornisa", true);
         animator.SetBool("Colgado", false);
 
-        yield return new WaitForSeconds(tiempoSubida);
+        float tiempo = 0f;
+        while (tiempo < tiempoSubida)
+        {
+            tiempo += Time.deltaTime;
+
+            if (colCornisa != null && transform.position.y < colCornisa.bounds.max.y)
+            {
+                Vector3 pos = transform.position;
+                pos.y = Mathf.MoveTowards(pos.y, colCornisa.bounds.max.y, 1.5f * Time.deltaTime);
+                transform.position = pos;
+            }
+
+            yield return null;
+        }
+
+        animator.applyRootMotion = false;
+        animator.SetBool("EscalarCornisa", false);
 
         if (colCornisa != null)
         {
-            Bounds bordes = colCornisa.bounds;
-            float dirZ = transform.position.z < bordes.center.z ? 1f : -1f;
-            float zArriba = transform.position.z + dirZ * avanceArribaZ;
-
-            controller.enabled = false;
-            transform.position = new Vector3(transform.position.x, bordes.max.y + 0.1f, zArriba);
-            controller.enabled = true;
+            Vector3 posFinal = transform.position + transform.forward * 0.35f;
+            posFinal.y = Mathf.Max(posFinal.y, colCornisa.bounds.max.y + 0.02f);
+            transform.position = posFinal;
         }
 
-        animator.SetBool("EscalarCornisa", false);
+        controller.enabled = true;
         subiendo = false;
 
         if (locomocion != null) locomocion.enabled = true;
