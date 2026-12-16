@@ -2240,6 +2240,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f506a4418aea4444cb3f59b0d28103c9, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1087044207}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f506a4418aea4444cb3f59b0d28103c9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1087044208}
   m_SourcePrefab: {fileID: 100100000, guid: f506a4418aea4444cb3f59b0d28103c9, type: 3}
 --- !u!1 &1087044200 stripped
 GameObject:
@@ -2313,7 +2316,6 @@ MonoBehaviour:
   ajusteAltura: 2.5
   margenBordeX: 0.35
   tiempoSubida: 1.1
-  teclaSoltar: 32
 --- !u!114 &1087044207
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2326,7 +2328,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ffa985d37ef566c45a34c68bcaf9540b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TabletInteraction
-  tecla: 101
   manoPoint: {fileID: 188126711}
   puntoMesa: {fileID: 1641502298}
   puntoSilla: {fileID: 1775165247}
@@ -2334,6 +2335,20 @@ MonoBehaviour:
   distanciaRecoger: 2.2
   tiempoAnim: 1
   duracionTexting: 23
+--- !u!114 &1087044208
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1087044200}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51d9e88f5ced91946a0ee2c6365ac92f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FallAndGetUp
+  alturaMinimaCaida: 6.7
+  duracionLevantarse: 2.5
 --- !u!4 &1191844422 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1852576806548013000, guid: f506a4418aea4444cb3f59b0d28103c9, type: 3}
