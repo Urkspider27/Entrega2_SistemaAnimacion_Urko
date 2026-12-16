@@ -2994,6 +2994,11 @@ MonoBehaviour:
   impulsoExtraSalto: 10
   gravedad: -20
   multiplicadorCaida: 1.6
+--- !u!4 &1087044203 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5465940246521907071, guid: f506a4418aea4444cb3f59b0d28103c9, type: 3}
+  m_PrefabInstance: {fileID: 1087044199}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &1087044204 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: f506a4418aea4444cb3f59b0d28103c9, type: 3}
@@ -3047,7 +3052,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 51d9e88f5ced91946a0ee2c6365ac92f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FallAndGetUp
-  alturaMinimaCaida: 6.7
+  hips: {fileID: 1087044203}
+  tiempoCaidaParaRagdoll: 0.7
   duracionLevantarse: 2.5
 --- !u!1 &1129523700 stripped
 GameObject:
